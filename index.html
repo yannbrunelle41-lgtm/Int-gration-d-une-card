@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <!-- Mettre le code langue du site dans l'attribut lang -->
 
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Equilibrium #3429</title>
-	<meta name="description" content="Achater Equilibrium #3429" />
+	<title></title>
+	<meta name="description" content="" />
 	<!-- Mettre la description du contenu de la page dans l'attribut content -->
 
 	<!-- Mettre ci-dessous les informations pour Open Graph (concerne notamment Facebook) - Voir https://ogp.me/-->
-	<meta property="og:title" content="Acheter Equilibrium #3429" />
-	<meta property="og:type" content="Article" />
+	<meta property="og:title" content="" />
+	<meta property="og:type" content="" />
 	<meta property="og:url" content="" />
 	<meta property="og:image" content="" />
 
@@ -34,27 +34,126 @@
 	<!-- A terme : n'appeler qu'une seule feuille de style minifiée -->
 	<link rel="stylesheet" href="css/reset.css" />
 	<link rel="stylesheet" href="css/style.css" />
+	<style>
+		@font-face {
+  font-display: swap; /* J’affiche une police de secours pendant le chargement */
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../fonts/nunito-sans-v19-latin-regular.woff2') format('woff2'); /* Je charge Nunito Sans en graisse 400 depuis le dossier fonts */
+}
+@font-face {
+  font-display: swap; /* J’affiche une police de secours pendant le chargement */
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: url('../fonts/nunito-sans-v19-latin-700.woff2') format('woff2'); /* Je charge Nunito Sans en graisse 700 depuis le dossier fonts */
+}
+@font-face {
+  font-display: swap; /* J’affiche une police de secours pendant le chargement */
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 800;
+  src: url('../fonts/nunito-sans-v19-latin-800.woff2') format('woff2'); /* Je charge Nunito Sans en graisse 800 depuis le dossier fonts */
+}
+@font-face {
+  font-display: swap; /* J’affiche une police de secours pendant le chargement */
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../fonts/poppins-v24-latin-regular.woff2') format('woff2'); /* Je charge Poppins en graisse 400 depuis le dossier fonts */
+}
+@font-face {
+  font-display: swap; /* J’affiche une police de secours pendant le chargement */
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  src: url('../fonts/poppins-v24-latin-500.woff2') format('woff2'); /* Je charge Poppins en graisse 500 depuis le dossier fonts */
+}
+@font-face {
+  font-display: swap; /* J’affiche une police de secours pendant le chargement */
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  src: url('../fonts/poppins-v24-latin-600.woff2') format('woff2'); /* Je charge Poppins en graisse 600 depuis le dossier fonts */
+}
+@font-face {
+  font-display: swap; /* J’affiche une police de secours pendant le chargement */
+  font-family: 'Poppins';
+  font-style: italic;
+  font-weight: 400;
+  src: url('../fonts/poppins-v24-latin-italic.woff2') format('woff2'); /* Je charge Poppins en italique depuis le dossier fonts */
+}
+
+body {
+    background-color: #4287f5;
+    background-repeat: no-repeat;
+}
+
+main h1 {
+    font-family: 'Nunito Sans';
+    color: #FFFFFF;
+    font-weight: 800;
+    padding-block: 24px;
+    padding-inline: 24px;
+    border: solid 1px #FFFFFF;
+    border-radius: 8px;
+}
+
+.titre, .temperature, .position {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-inline: auto;
+}
+
+.temperature {
+	font-family: 'Poppins';
+	font-weight: 800;
+	font-size: 56px;
+	padding-block: 48px;
+    color: #FFFFFF;
+}
+
+.position {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-family: 'Nunito Sans';
+	font-size: 24px;
+	font-weight: 500;
+}
+
+.position p {
+  border: solid 1px #FFFFFF;
+  padding-inline: 16px;
+  padding-block: 8px;
+  border-radius: 4px;
+}
+
+	</style>
 </head>
 
 <body>
 	<main>
-		<article>	
-			<div class="product-container">
-			<img class="product" src="img/cubep.webp" alt="photo d'un cube">
-			</div>
-			<h1>Equilibrium #3429</h1>
-			<p class="description">
-				Our Equilibrium collection promotes balance and calm.
+		<div class="titre">
+			<h1>
+				Météo du jour à {{ $('On form submission').item.json["Nom de votre ville"] }}
+			</h1>
+		</div>
+		<div class="temperature">
+			<p>
+				{{ $json.current.temperature_2m }}°C
 			</p>
-			<div class="price-time">
-				<p>0.041 ETH</p>
-				<p>3 days left</p>
-			</div>
-			<div class="creator">
-				<img src="img/portrait.png" alt="photo du créateur">
-				<p>Creation of <span class="name">Jules Wyvern</span></p>
-			</div>			
-		</article>
+		</div>
+		<div class="position">
+			<p>
+				Lat : {{ $json.latitude }}
+			</p>
+			<p>
+				long : {{ $json.longitude }}
+			</p>
+		</div>
 	</main>
 
 	<!--<script src="js/nav.js"></script>-->
